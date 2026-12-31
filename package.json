@@ -1,0 +1,23 @@
+{
+  "name": "atlas-unified", "version": "0.1.0", "private": true, "license": "UNLICENSED", "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": {"node": ">=24 <27"}, "packageManager": "npm@11.11.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages scripts tests",
+    "test": "vitest run",
+    "build": "npm run build --workspace @atlas-unified/desktop",
+    "build:mobile": "npm run export:android --workspace @atlas-unified/mobile",
+    "desktop": "npm run build && electron apps/desktop",
+    "mobile": "npm run start --workspace @atlas-unified/mobile",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:preload",
+    "test:preload": "node --test tests/preload.integration.test.mjs",
+    "test:desktop:smoke": "electron scripts/native-smoke.mjs",
+    "security:scan": "node scripts/security-scan.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2", "@types/react": "19.3.0", "@types/react-dom": "19.3.0",
+    "eslint": "10.13.0", "typescript-eslint": "8.72.0", "typescript": "5.9.3",
+    "esbuild": "0.28.2", "vitest": "5.0.5", "vite": "8.3.5", "electron": "45.0.0"
+  }
+}

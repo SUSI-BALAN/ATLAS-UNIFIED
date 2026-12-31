@@ -1,0 +1,356 @@
+{
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 15,
+    "critical": 0,
+    "total": 15
+  },
+  "entries": [
+    {
+      "name": "@expo/cli",
+      "direct": false,
+      "range": "<=0.0.0-canary-20231123-1b19f96-4 || >=0.0.1-canary-20231125-d600e44",
+      "via": [
+        "@expo/code-signing-certificates",
+        "@expo/metro",
+        "@expo/metro-config",
+        "node-forge"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/@expo/cli",
+          "version": "58.1.14",
+          "devOnly": false,
+          "installedVersion": "58.1.14"
+        }
+      ]
+    },
+    {
+      "name": "@expo/code-signing-certificates",
+      "direct": false,
+      "range": "*",
+      "via": [
+        "node-forge"
+      ],
+      "fix": true,
+      "versions": [
+        {
+          "path": "node_modules/@expo/code-signing-certificates",
+          "version": "0.0.7",
+          "devOnly": false,
+          "installedVersion": "0.0.7"
+        }
+      ]
+    },
+    {
+      "name": "@expo/metro",
+      "direct": false,
+      "range": "*",
+      "via": [
+        "metro",
+        "metro-config",
+        "metro-file-map",
+        "metro-transform-worker"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/@expo/metro",
+          "version": "58.0.0",
+          "devOnly": false,
+          "installedVersion": "58.0.0"
+        }
+      ]
+    },
+    {
+      "name": "@expo/metro-config",
+      "direct": false,
+      "range": ">=0.21.0-canary-20250630-547cd82",
+      "via": [
+        "@expo/metro"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/@expo/metro-config",
+          "version": "58.0.16",
+          "devOnly": false,
+          "installedVersion": "58.0.16"
+        }
+      ]
+    },
+    {
+      "name": "@react-native/community-cli-plugin",
+      "direct": false,
+      "range": "*",
+      "via": [
+        "metro"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/@react-native/community-cli-plugin",
+          "version": "0.88.0",
+          "devOnly": false,
+          "installedVersion": "0.88.0"
+        }
+      ]
+    },
+    {
+      "name": "@react-native/virtualized-lists",
+      "direct": false,
+      "range": ">=0.85.0-nightly-20260108-1236b6be4",
+      "via": [
+        "react-native"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "apps/mobile/node_modules/react-native/node_modules/@react-native/virtualized-lists",
+          "version": "0.88.0",
+          "devOnly": false,
+          "installedVersion": "0.88.0"
+        }
+      ]
+    },
+    {
+      "name": "braces",
+      "direct": false,
+      "range": "*",
+      "via": [
+        {
+          "source": 1240992,
+          "name": "braces",
+          "dependency": "braces",
+          "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+          "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+          "severity": "high",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=3.0.3"
+        }
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/braces",
+          "version": "3.0.3",
+          "devOnly": false,
+          "installedVersion": "3.0.3"
+        }
+      ]
+    },
+    {
+      "name": "expo",
+      "direct": true,
+      "range": ">=45.0.0-beta.1",
+      "via": [
+        "@expo/cli",
+        "@expo/metro",
+        "@expo/metro-config"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/expo",
+          "version": "58.0.17",
+          "devOnly": false,
+          "installedVersion": "58.0.17"
+        }
+      ]
+    },
+    {
+      "name": "metro",
+      "direct": false,
+      "range": ">=0.71.0",
+      "via": [
+        "metro-config",
+        "metro-file-map",
+        "metro-transform-worker"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/metro",
+          "version": "0.87.1",
+          "devOnly": false,
+          "installedVersion": "0.87.1"
+        }
+      ]
+    },
+    {
+      "name": "metro-config",
+      "direct": false,
+      "range": ">=0.71.0",
+      "via": [
+        "metro"
+      ],
+      "fix": true,
+      "versions": [
+        {
+          "path": "node_modules/metro-config",
+          "version": "0.87.1",
+          "devOnly": false,
+          "installedVersion": "0.87.1"
+        }
+      ]
+    },
+    {
+      "name": "metro-file-map",
+      "direct": false,
+      "range": "*",
+      "via": [
+        "micromatch"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/metro-file-map",
+          "version": "0.87.1",
+          "devOnly": false,
+          "installedVersion": "0.87.1"
+        }
+      ]
+    },
+    {
+      "name": "metro-transform-worker",
+      "direct": false,
+      "range": ">=0.71.0",
+      "via": [
+        "metro"
+      ],
+      "fix": true,
+      "versions": [
+        {
+          "path": "node_modules/metro-transform-worker",
+          "version": "0.87.1",
+          "devOnly": false,
+          "installedVersion": "0.87.1"
+        }
+      ]
+    },
+    {
+      "name": "micromatch",
+      "direct": false,
+      "range": ">=0.2.0",
+      "via": [
+        "braces"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/micromatch",
+          "version": "4.0.8",
+          "devOnly": false,
+          "installedVersion": "4.0.8"
+        }
+      ]
+    },
+    {
+      "name": "node-forge",
+      "direct": false,
+      "range": "*",
+      "via": [
+        {
+          "source": 1240912,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "node-forge RSA PKCS#1 v1.5 signature verification accepts extra nested DigestAlgorithm elements",
+          "url": "https://github.com/advisories/GHSA-86w9-cpqp-85rv",
+          "severity": "high",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<=1.4.0"
+        }
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "node_modules/node-forge",
+          "version": "1.4.0",
+          "devOnly": false,
+          "installedVersion": "1.4.0"
+        }
+      ]
+    },
+    {
+      "name": "react-native",
+      "direct": true,
+      "range": ">=0.73.0-nightly-20230506-1af868c52",
+      "via": [
+        "@react-native/community-cli-plugin",
+        "@react-native/virtualized-lists"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "versions": [
+        {
+          "path": "apps/mobile/node_modules/react-native",
+          "version": "0.88.0",
+          "devOnly": false,
+          "installedVersion": "0.88.0"
+        }
+      ]
+    }
+  ]
+}

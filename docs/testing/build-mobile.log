@@ -1,0 +1,17 @@
+﻿
+> atlas-unified@0.1.0 build:mobile
+> npm run export:android --workspace @atlas-unified/mobile
+
+
+> @atlas-unified/mobile@0.1.0 export:android
+> expo export --platform android
+
+'expo' is not recognized as an internal or external command,
+operable program or batch file.
+npm error Lifecycle script `export:android` failed with error:
+npm error code 1
+npm error path D:\newl\ATLAS UNIFIED\apps\mobile
+npm error workspace @atlas-unified/mobile@0.1.0
+npm error location D:\newl\ATLAS UNIFIED\apps\mobile
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c expo export --platform android

@@ -1,0 +1,11 @@
+{"time":"2026-10-22T12:48:11.050Z","pid":16492,"mode":"renderer","event":"main-start","execPath":"D:\\newl\\ATLAS UNIFIED\\node_modules\\electron\\dist\\electron.exe","cwd":"D:\\newl\\ATLAS UNIFIED","electron":"45.0.0"}
+{"time":"2026-10-22T12:48:11.092Z","pid":16492,"mode":"renderer","event":"will-finish-launching"}
+{"time":"2026-10-22T12:48:11.096Z","pid":16492,"mode":"renderer","event":"ready-event"}
+{"time":"2026-10-22T12:48:11.099Z","pid":16492,"mode":"renderer","event":"app-ready"}
+{"time":"2026-10-22T12:48:11.146Z","pid":16492,"mode":"renderer","event":"browser-window-created","allowRunningInsecureContent":false,"contextIsolation":true,"disableDialogs":false,"disablePopups":false,"disableWakeLocks":false,"enableBlinkFeatures":"","experimentalFeatures":false,"javascript":true,"nodeIntegration":false,"nodeIntegrationInSubFrames":false,"nodeIntegrationInWorker":false,"safeDialogs":false,"safeDialogsMessage":"","sandbox":true,"webSecurity":true,"webviewTag":false}
+{"time":"2026-10-22T12:48:11.153Z","pid":16492,"mode":"renderer","event":"renderer-start-loading"}
+{"time":"2026-10-22T12:48:11.163Z","pid":16492,"mode":"renderer","event":"child-process-gone","type":"GPU","reason":"crashed","exitCode":-1073741515,"serviceName":"GPU"}
+{"time":"2026-10-22T12:48:11.201Z","pid":16492,"mode":"renderer","event":"child-process-gone","type":"GPU","reason":"crashed","exitCode":-1073741515,"serviceName":"GPU"}
+{"time":"2026-10-22T12:48:11.203Z","pid":16492,"mode":"renderer","event":"render-process-gone","reason":"launch-failed","exitCode":49}
+{"time":"2026-10-22T12:48:11.205Z","pid":16492,"mode":"renderer","event":"renderer-gone","reason":"launch-failed","exitCode":49}
+{"time":"2026-10-22T12:48:11.215Z","pid":16492,"mode":"renderer","event":"unhandledRejection","error":"ERR_FAILED (-2) loading 'file:///D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-fixture.html'"}

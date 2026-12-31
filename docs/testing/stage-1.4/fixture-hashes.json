@@ -1,0 +1,26 @@
+﻿[
+    {
+        "Path":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-native-fixture.cjs",
+        "Hash":  "07DC69BBB0D0E4F0172B4E28ED829E1313F7A86DC3FAD0B3BE17833A135E0111"
+    },
+    {
+        "Path":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-preload.cjs",
+        "Hash":  "24583D1EF2E4DE91F2AB21CCDB64F610700EA85312A46A5FB7A45E4D36B0572E"
+    },
+    {
+        "Path":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-fixture.html",
+        "Hash":  "94B5ADE5E86DF9D309BA2C1035CF5DDB27E16B14DA741494174D70130D459338"
+    },
+    {
+        "Path":  "%TEMP%\\ATLAS_STAGE14_DIAGNOSTIC_20261022_1817\\fixture\\stage-1.3-native-fixture.cjs",
+        "Hash":  "07DC69BBB0D0E4F0172B4E28ED829E1313F7A86DC3FAD0B3BE17833A135E0111"
+    },
+    {
+        "Path":  "%TEMP%\\ATLAS_STAGE14_DIAGNOSTIC_20261022_1817\\fixture\\stage-1.3-preload.cjs",
+        "Hash":  "24583D1EF2E4DE91F2AB21CCDB64F610700EA85312A46A5FB7A45E4D36B0572E"
+    },
+    {
+        "Path":  "%TEMP%\\ATLAS_STAGE14_DIAGNOSTIC_20261022_1817\\fixture\\stage-1.3-fixture.html",
+        "Hash":  "94B5ADE5E86DF9D309BA2C1035CF5DDB27E16B14DA741494174D70130D459338"
+    }
+]

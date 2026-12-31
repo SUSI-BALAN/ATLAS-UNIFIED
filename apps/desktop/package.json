@@ -1,0 +1,18 @@
+{
+  "name": "@atlas-unified/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "build": "vite build && node ../../scripts/build-electron.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@atlas-unified/contracts": "0.1.0",
+    "@atlas-unified/validation": "0.1.0",
+    "@atlas-unified/security": "0.1.0",
+    "@atlas-unified/ui-tokens": "0.1.0"
+  }
+}

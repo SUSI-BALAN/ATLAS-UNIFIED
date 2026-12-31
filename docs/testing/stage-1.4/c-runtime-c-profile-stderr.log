@@ -1,0 +1,2 @@
+﻿[2784:1022/181817.185:FATAL:electron\shell\browser\win\install_dir_access.cc:52] Sandboxed processes cannot read %TEMP%\ATLAS_STAGE14_DIAGNOSTIC_20261022_1817\electron-dist: its ACL has an entry for an AppContainer package SID but none for ALL APPLICATION PACKAGES, so Windows denies the sandbox token access. Grant it with: icacls "%TEMP%\ATLAS_STAGE14_DIAGNOSTIC_20261022_1817\electron-dist" /grant *S-1-15-2-1:(OI)(CI)(RX)
+

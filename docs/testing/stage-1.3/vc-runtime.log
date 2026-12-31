@@ -1,0 +1,308 @@
+﻿
+
+Name        : vcruntime140.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140.dll
+              InternalName:     vcruntime140.dll
+              OriginalFilename: vcruntime140.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140d.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140d.dll
+              InternalName:     vcruntime140d.dll
+              OriginalFilename: vcruntime140d.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_1.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_1.dll
+              InternalName:     vcruntime140_1.dll
+              OriginalFilename: vcruntime140_1.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_1d.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_1d.dll
+              InternalName:     vcruntime140_1d.dll
+              OriginalFilename: vcruntime140_1d.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_1_clr0400.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_1_clr0400.dll
+              InternalName:     vcruntime140_1_clr0400.dll
+              OriginalFilename: vcruntime140_1_clr0400.dll
+              FileVersion:      14.32.31326.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.32.31326.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_clr0400.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_clr0400.dll
+              InternalName:     vcruntime140_clr0400.dll
+              OriginalFilename: vcruntime140_clr0400.dll
+              FileVersion:      14.32.31326.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.32.31326.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_threads.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_threads.dll
+              InternalName:     vcruntime140_threads.dll
+              OriginalFilename: vcruntime140_threads.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : vcruntime140_threadsd.dll
+VersionInfo : File:             C:\Windows\System32\vcruntime140_threadsd.dll
+              InternalName:     vcruntime140_threadsd.dll
+              OriginalFilename: vcruntime140_threadsd.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140.dll
+              InternalName:     msvcp140.dll
+              OriginalFilename: msvcp140.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140d.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140d.dll
+              InternalName:     msvcp140d.dll
+              OriginalFilename: msvcp140d.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140d_atomic_wait.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140d_atomic_wait.dll
+              InternalName:     msvcp140d_atomic_wait.dll
+              OriginalFilename: msvcp140d_atomic_wait.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library _atomic_wait
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140d_codecvt_ids.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140d_codecvt_ids.dll
+              InternalName:     msvcp140d_codecvt_ids.dll
+              OriginalFilename: msvcp140d_codecvt_ids.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library _codecvt_ids
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_1.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_1.dll
+              InternalName:     msvcp140_1.dll
+              OriginalFilename: msvcp140_1.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library _1
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_1d.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_1d.dll
+              InternalName:     msvcp140_1d.dll
+              OriginalFilename: msvcp140_1d.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library _1
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_2.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_2.dll
+              InternalName:     msvcp140_2.dll
+              OriginalFilename: msvcp140_2.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library _2
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_2d.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_2d.dll
+              InternalName:     msvcp140_2d.dll
+              OriginalFilename: msvcp140_2d.dll
+              FileVersion:      14.44.35211.0
+              FileDescription:  Microsoft® C Runtime Library _2
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.44.35211.0
+              Debug:            True
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_atomic_wait.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_atomic_wait.dll
+              InternalName:     msvcp140_atomic_wait.dll
+              OriginalFilename: msvcp140_atomic_wait.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library _atomic_wait
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_clr0400.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_clr0400.dll
+              InternalName:     msvcp140_clr0400.dll
+              OriginalFilename: msvcp140_clr0400.dll
+              FileVersion:      14.32.31326.0
+              FileDescription:  Microsoft® C Runtime Library
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.32.31326.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+Name        : msvcp140_codecvt_ids.dll
+VersionInfo : File:             C:\Windows\System32\msvcp140_codecvt_ids.dll
+              InternalName:     msvcp140_codecvt_ids.dll
+              OriginalFilename: msvcp140_codecvt_ids.dll
+              FileVersion:      14.51.36247.0
+              FileDescription:  Microsoft® C Runtime Library _codecvt_ids
+              Product:          Microsoft® Visual Studio®
+              ProductVersion:   14.51.36247.0
+              Debug:            False
+              Patched:          False
+              PreRelease:       False
+              PrivateBuild:     False
+              SpecialBuild:     False
+              Language:         English (United States)
+              
+
+
+

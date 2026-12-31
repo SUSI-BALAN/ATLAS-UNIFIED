@@ -1,0 +1,6 @@
+﻿startUtc=2026-10-22T12:29:31.6048575Z
+cwd=D:\newl\ATLAS UNIFIED
+binary=D:\newl\ATLAS UNIFIED\node_modules\electron\dist\electron.exe
+command=D:\newl\ATLAS UNIFIED\node_modules\electron\dist\electron.exe scripts/stage-1.3-native-fixture.mjs <mode>
+windows=Microsoft Windows NT 10.0.26100.0
+electron=

@@ -1,0 +1,12 @@
+﻿runtime-copy APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(OI)(CI)(RX)
+             S-1-5-21-1510595163-4076902536-3348277700-481738671:(I)(OI)(CI)(M)
+             S-1-5-21-11168943-1111791558-305867799-3811611301:(I)(OI)(CI)(M)
+             S-1-5-21-1815591835-3364112973-1384817438-1721691527:(I)(OI)(CI)(M)
+             ASUS-TUF\CodexSandboxUsers:(I)(OI)(CI)(M)
+             S-1-5-21-3163621353-1862145598-127384700-1678830872:(I)(OI)(CI)(M)
+             ASUS-TUF\susib:(I)(OI)(CI)(F)
+             BUILTIN\Administrators:(I)(OI)(CI)(F)
+             Everyone:(I)(OI)(CI)(RX)
+             NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files

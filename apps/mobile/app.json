@@ -1,0 +1,7 @@
+{
+  "expo": {
+    "name": "ATLAS UNIFIED Dev", "slug": "atlas-unified-dev", "version": "0.1.0",
+    "platforms": ["android"], "orientation": "portrait", "userInterfaceStyle": "automatic",
+    "android": {"package": "dev.atlasunified.foundation", "permissions": [], "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.CAMERA", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"], "allowBackup": false}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scope": [
+    "scripts/recovery-inspect.mjs",
+    "docs/stages/stage-1.1-recovery-report.md"
+  ],
+  "findings": []
+}

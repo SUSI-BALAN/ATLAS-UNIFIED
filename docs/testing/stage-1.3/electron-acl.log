@@ -1,0 +1,2 @@
+Electron executable ACL inspection: PASS for ordinary read/execute access.
+Owner names, account names, and SIDs are redacted from this evidence file.

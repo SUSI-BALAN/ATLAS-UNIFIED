@@ -1,0 +1,32 @@
+# ATLAS UNIFIED
+
+Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** Stage 1.1 recovered installation and verified typecheck, lint, unit/security tests, compiled preload, desktop build and Android JavaScript export. Fifteen high-severity dependency entries remain unresolved; native acceptance is NOT RUN. See the [recovery report](docs/stages/stage-1.1-recovery-report.md).
+
+## Workspace
+
+- `apps/desktop`: bundled React shell; Electron sandbox and narrow typed preload.
+- `apps/mobile`: Android Expo shell with Dashboard and session-only theme settings.
+- `apps/api`: reserved backend boundary, no running service.
+- `packages/{contracts,validation,security,ui-tokens}`: portable shared modules.
+- `docs`: architecture, security, evidence and acceptance gates.
+
+## Development
+
+Use Node 24.3 or newer within the supported engine range and npm 11.11.0, then:
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run verify
+npm.cmd run build:mobile
+npm.cmd run security:scan
+```
+
+Lifecycle scripts are disabled in `.npmrc`. The Electron runtime download is intentionally not automatic. Review the pinned `node_modules/electron/install.js` before executing it with a workspace-local `electron_config_cache`; do not disable certificate verification. Then `npm.cmd run desktop` builds and launches the desktop. `npm.cmd run mobile` starts Expo on localhost for development. Neither command publishes anything.
+
+`npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. It does not replace manual GUI acceptance. The runtime download did not complete in the current environment.
+
+`node --test tests/portable.test.mjs` runs dependency-free security and preservation checks while the local audit pack is present. CI runs the Vitest suite because the preserved audit pack is deliberately excluded from future Git staging.
+
+See [Stage 1 report](docs/stages/stage-1-completion.md), [architecture](docs/architecture/foundation.md), [security](docs/security/foundation.md) and [acceptance procedure](docs/testing/acceptance.md).
+
+No Git repository, remote, commit, deployment or license grant was created. Do not stage the Stage 0 ZIP/pack, local storage or environment files. Source reuse from Atlas/Nexus and public distribution remain gated.

@@ -1,0 +1,483 @@
+{
+  "capturedAt": "2026-10-22T07:35:20.203Z",
+  "roots": [
+    {
+      "root": "C:/",
+      "totalBytes": 215164981248,
+      "availableBytes": 31676383232
+    },
+    {
+      "root": "D:/",
+      "totalBytes": 160356626432,
+      "availableBytes": 448823296
+    }
+  ],
+  "environment": {
+    "temp": "C:\\Users\\susib\\AppData\\Local\\Temp",
+    "tmp": "C:\\Users\\susib\\AppData\\Local\\Temp",
+    "androidHome": null,
+    "androidSdkRoot": null
+  },
+  "directories": [
+    {
+      "path": "node_modules",
+      "bytes": 302040,
+      "files": 5,
+      "linksSkipped": 0
+    },
+    {
+      "path": ".npm-cache",
+      "bytes": 635481418,
+      "files": 2465,
+      "linksSkipped": 0
+    },
+    {
+      "path": "apps/desktop/node_modules",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules",
+      "exists": false
+    },
+    {
+      "path": "apps/desktop/dist",
+      "exists": false
+    },
+    {
+      "path": "apps/desktop/dist-electron",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/dist",
+      "exists": false
+    },
+    {
+      "path": ".local",
+      "exists": false
+    }
+  ],
+  "originalInstallLogPresent": false,
+  "lockfileVersion": 3,
+  "consistencyErrors": [],
+  "protectedInputHashes": [
+    {
+      "file": "package.json",
+      "sha256": "413d9063ddf4de44408adb90f4b56d3014ef6cdb79bc848ee8cce19fdf6d5e33"
+    },
+    {
+      "file": "apps/api/package.json",
+      "sha256": "73a713abf3b2468b01f00e27d5c4670ab2192798639c0208fcc9ea10157fd6fb"
+    },
+    {
+      "file": "apps/desktop/package.json",
+      "sha256": "d3f2b79580cb4828840f0f39ea6775c542ddde4f340ddb6b36a0b12c75bde62b"
+    },
+    {
+      "file": "apps/mobile/package.json",
+      "sha256": "b67c7198f783778d6ff42e2adf822a22094a576b226ac93a4202581b3c7568db"
+    },
+    {
+      "file": "packages/contracts/package.json",
+      "sha256": "606082fdac1500113a0411fc474081f12e548cf11193555881d9a931b6d58613"
+    },
+    {
+      "file": "packages/security/package.json",
+      "sha256": "16330eede175077eb9c32ef6c89535ad7fd53916ce343ef9b9956d75dbacd584"
+    },
+    {
+      "file": "packages/ui-tokens/package.json",
+      "sha256": "8127f14923f3eef61cfdee3eb8b51cf4163a9012a29e07d1a3f2ef758f4d2e14"
+    },
+    {
+      "file": "packages/validation/package.json",
+      "sha256": "83b7983a4e8b64aee15a411f6b137e63d0c2ff28460e1529a7abfd0c9f444f78"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "97cdedbd0ee83a95bb56a15c2d2fe03f77954baebede1a59d27e84170a850f27"
+    },
+    {
+      "file": ".npmrc",
+      "sha256": "9cf9f5ed010d62e6ccc05bf26e15e48435270e55f53ac4e18d4704859c1a054a"
+    }
+  ],
+  "installScriptPackages": [
+    {
+      "location": "node_modules/esbuild",
+      "version": "0.28.2"
+    },
+    {
+      "location": "node_modules/fsevents",
+      "version": "2.3.3"
+    }
+  ],
+  "auditSummary": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 15,
+    "critical": 0,
+    "total": 15
+  },
+  "findings": [
+    {
+      "name": "@expo/cli",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "<=0.0.0-canary-20231123-1b19f96-4 || >=0.0.1-canary-20231125-d600e44",
+      "via": [
+        "@expo/code-signing-certificates",
+        "@expo/metro",
+        "@expo/metro-config",
+        "node-forge"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/@expo/cli",
+          "version": "58.1.14",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "@expo/code-signing-certificates",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        "node-forge"
+      ],
+      "fix": true,
+      "locked": [
+        {
+          "location": "node_modules/@expo/code-signing-certificates",
+          "version": "0.0.7",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "@expo/metro",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        "metro",
+        "metro-config",
+        "metro-file-map",
+        "metro-transform-worker"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/@expo/metro",
+          "version": "58.0.0",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "@expo/metro-config",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.21.0-canary-20250630-547cd82",
+      "via": [
+        "@expo/metro"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/@expo/metro-config",
+          "version": "58.0.16",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "@react-native/community-cli-plugin",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        "metro"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/@react-native/community-cli-plugin",
+          "version": "0.88.0",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "@react-native/virtualized-lists",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.85.0-nightly-20260108-1236b6be4",
+      "via": [
+        "react-native"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "apps/mobile/node_modules/react-native/node_modules/@react-native/virtualized-lists",
+          "version": "0.88.0",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "braces",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        {
+          "source": 1240992,
+          "name": "braces",
+          "dependency": "braces",
+          "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+          "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+          "severity": "high",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<=3.0.3"
+        }
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/braces",
+          "version": "3.0.3",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "expo",
+      "severity": "high",
+      "direct": true,
+      "affectedRange": ">=45.0.0-beta.1",
+      "via": [
+        "@expo/cli",
+        "@expo/metro",
+        "@expo/metro-config"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/expo",
+          "version": "58.0.17",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "metro",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.71.0",
+      "via": [
+        "metro-config",
+        "metro-file-map",
+        "metro-transform-worker"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/metro",
+          "version": "0.87.1",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "metro-config",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.71.0",
+      "via": [
+        "metro"
+      ],
+      "fix": true,
+      "locked": [
+        {
+          "location": "node_modules/metro-config",
+          "version": "0.87.1",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "metro-file-map",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        "micromatch"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/metro-file-map",
+          "version": "0.87.1",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "metro-transform-worker",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.71.0",
+      "via": [
+        "metro"
+      ],
+      "fix": true,
+      "locked": [
+        {
+          "location": "node_modules/metro-transform-worker",
+          "version": "0.87.1",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "micromatch",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": ">=0.2.0",
+      "via": [
+        "braces"
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/micromatch",
+          "version": "4.0.8",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "node-forge",
+      "severity": "high",
+      "direct": false,
+      "affectedRange": "*",
+      "via": [
+        {
+          "source": 1240912,
+          "name": "node-forge",
+          "dependency": "node-forge",
+          "title": "node-forge RSA PKCS#1 v1.5 signature verification accepts extra nested DigestAlgorithm elements",
+          "url": "https://github.com/advisories/GHSA-86w9-cpqp-85rv",
+          "severity": "high",
+          "cwe": [
+            "CWE-347"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "range": "<=1.4.0"
+        }
+      ],
+      "fix": {
+        "name": "expo",
+        "version": "44.0.6",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "node_modules/node-forge",
+          "version": "1.4.0",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    },
+    {
+      "name": "react-native",
+      "severity": "high",
+      "direct": true,
+      "affectedRange": ">=0.73.0-nightly-20230506-1af868c52",
+      "via": [
+        "@react-native/community-cli-plugin",
+        "@react-native/virtualized-lists"
+      ],
+      "fix": {
+        "name": "react-native",
+        "version": "0.72.17",
+        "isSemVerMajor": true
+      },
+      "locked": [
+        {
+          "location": "apps/mobile/node_modules/react-native",
+          "version": "0.88.0",
+          "developmentOnly": false,
+          "installedManifestPresent": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿{
+    "source":  "node_modules/electron/dist",
+    "copy":  ".local/stage-1.4/runtime-copy",
+    "sourceCount":  73,
+    "copyCount":  73,
+    "sourceBytes":  374097589,
+    "copyBytes":  374097589,
+    "differences":  [
+
+                    ]
+}

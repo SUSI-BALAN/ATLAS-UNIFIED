@@ -1,0 +1,9 @@
+﻿{
+    "archiveFileCount":  73,
+    "expectedDistCount":  73,
+    "actualDistCount":  73,
+    "movedByInstaller":  "electron.d.ts",
+    "differences":  [
+
+                    ]
+}

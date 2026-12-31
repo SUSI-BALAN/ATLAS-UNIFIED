@@ -1,0 +1,50 @@
+﻿[
+    {
+        "name":  "d-runtime-d-profile",
+        "runtime":  "D:",
+        "profile":  "D:",
+        "workingDirectory":  "D:\\newl\\ATLAS UNIFIED",
+        "fixture":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-native-fixture.cjs",
+        "arguments":  "renderer",
+        "startUtc":  "2026-10-22T12:48:09.7517829Z",
+        "endUtc":  "2026-10-22T12:48:10.7821430Z",
+        "exitCode":  1,
+        "lifecycleEvidence":  "d-runtime-d-profile-lifecycle.jsonl"
+    },
+    {
+        "name":  "d-runtime-c-profile",
+        "runtime":  "D:",
+        "profile":  "C:",
+        "workingDirectory":  "D:\\newl\\ATLAS UNIFIED",
+        "fixture":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-native-fixture.cjs",
+        "arguments":  "renderer",
+        "startUtc":  "2026-10-22T12:48:10.8146058Z",
+        "endUtc":  "2026-10-22T12:48:11.8309012Z",
+        "exitCode":  1,
+        "lifecycleEvidence":  "d-runtime-c-profile-lifecycle.jsonl"
+    },
+    {
+        "name":  "c-runtime-d-profile",
+        "runtime":  "C:",
+        "profile":  "D:",
+        "workingDirectory":  "D:\\newl\\ATLAS UNIFIED",
+        "fixture":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-native-fixture.cjs",
+        "arguments":  "renderer",
+        "startUtc":  "2026-10-22T12:48:11.8510944Z",
+        "endUtc":  "2026-10-22T12:48:16.9066272Z",
+        "exitCode":  -2147483645,
+        "lifecycleEvidence":  "c-runtime-d-profile-lifecycle.jsonl"
+    },
+    {
+        "name":  "c-runtime-c-profile",
+        "runtime":  "C:",
+        "profile":  "C:",
+        "workingDirectory":  "D:\\newl\\ATLAS UNIFIED",
+        "fixture":  "D:\\newl\\ATLAS UNIFIED\\scripts\\stage-1.3-native-fixture.cjs",
+        "arguments":  "renderer",
+        "startUtc":  "2026-10-22T12:48:16.9142009Z",
+        "endUtc":  "2026-10-22T12:48:19.9420319Z",
+        "exitCode":  -2147483645,
+        "lifecycleEvidence":  "c-runtime-c-profile-lifecycle.jsonl"
+    }
+]

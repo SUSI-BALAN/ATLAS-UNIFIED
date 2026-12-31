@@ -1,0 +1,9 @@
+﻿{
+    "runtime":  ".local/stage-1.4/runtime-copy/electron.exe",
+    "fixture":  "scripts/stage-1.3-native-fixture.cjs",
+    "workingDirectory":  "D:\\newl\\ATLAS UNIFIED",
+    "profile":  ".local/stage-1.4/fixtures/d-copy-renderer",
+    "startUtc":  "2026-10-22T13:06:53.2136420Z",
+    "endUtc":  "2026-10-22T13:06:55.5548759Z",
+    "exitCode":  1
+}

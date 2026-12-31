@@ -1,0 +1,18 @@
+﻿{
+    "grantExit":  0,
+    "saveExit":  0,
+    "baselineLines":  152,
+    "finalLines":  152,
+    "semanticTextDifferenceCount":  0,
+    "baselineSha256":  "FA4C87D43FEA2CB1EEAA98F19B28B92C67CF051A2A9D88D2F397C6A6296B636A",
+    "finalSha256":  "FA4C87D43FEA2CB1EEAA98F19B28B92C67CF051A2A9D88D2F397C6A6296B636A",
+    "packageEntries":  [
+                           {
+                               "Identity":  "APPLICATION PACKAGE AUTHORITY\\ALL APPLICATION PACKAGES",
+                               "Rights":  "ReadAndExecute, Synchronize",
+                               "Inherited":  false,
+                               "Inheritance":  "ContainerInherit, ObjectInherit",
+                               "Propagation":  "None"
+                           }
+                       ]
+}
