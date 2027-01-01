@@ -4,6 +4,26 @@ Status: pending owner run on Windows 11. The hosted Android native compilation j
 
 Use PowerShell and keep the checkout and generated files on D:. These commands stop if an `apps/mobile/android` directory already exists, because it may contain work that must be inspected before Expo prebuild writes to it. The `.local` and `apps/mobile/android` directories are generated test material; do not stage them in Git. Run `git status --short --branch` before and after this procedure.
 
+## Install the missing full SDK on D:
+
+The owner's 2027-01-01 check found only a standalone ADB package at `D:\NES\platform-tools-latest-windows`. It has no emulator, SDK platform or `sdkmanager`. Keep that package untouched. If Android Studio is installed, open it; otherwise obtain the Windows installer from the [official Android Studio page](https://developer.android.com/studio). In its setup select Android Studio and Android Virtual Device. Use a D: installation location if the installer offers one. Reserve at least 32 GiB free on D: for Studio, SDK, system images and build caches.
+
+In Android Studio open **Tools > SDK Manager**. Set **Android SDK Location** to `D:\Android\Sdk` (an unused directory). On **SDK Platforms**, show package details and select **Android 17.0 / API 37 / Android SDK Platform 37**. On **SDK Tools**, select **Android SDK Build-Tools**, **Android SDK Platform-Tools**, **Android SDK Command-line Tools (latest)** and **Android Emulator**. Apply and accept the licenses. Then use **Tools > Device Manager** to create a virtual device with a downloaded system image and start it. SDK platform 37 is required to compile this Expo SDK; the emulator system image can be selected from the available supported versions.
+
+Check the installed files in a new PowerShell window before attempting Expo:
+
+```powershell
+Set-Location -LiteralPath 'D:\newl\ATLAS UNIFIED'
+$SdkPath = 'D:\Android\Sdk'
+$Required = @('platform-tools\adb.exe', 'emulator\emulator.exe', 'platforms\android-37\android.jar', 'cmdline-tools\latest\bin\sdkmanager.bat')
+$Required | ForEach-Object { [pscustomobject]@{ Component = $_; Present = Test-Path -LiteralPath (Join-Path $SdkPath $_) } } | Format-Table -AutoSize
+$env:ANDROID_HOME = $SdkPath
+$env:ANDROID_SDK_ROOT = $SdkPath
+& (Join-Path $SdkPath 'platform-tools\adb.exe') devices
+```
+
+Expected: all four `Present` values are `True`, and the running emulator appears as `emulator-...` with state `device`. A separate phone can still show `unauthorized`; it needs on-screen USB debugging approval for later real-device acceptance. Stop and report missing components if a check is `False`.
+
 ## Find the existing SDK and emulator
 
 ```powershell
