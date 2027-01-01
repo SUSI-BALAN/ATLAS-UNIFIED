@@ -63,6 +63,7 @@ async function awaitStart() {
   };
   register('app:info',0,() => ({name:'ATLAS UNIFIED',version:'0.1.0',profile:'development',api:'disabled'}));
   register('theme:get',0,() => theme);
+  register('vault:preview-file',2,(id,file) => storage.vault.previewFile(id as string,file as string));
   register('vault:list',0,() => storage.vault.list());
   register('vault:import-repository',1,url => storage.vault.importRepository(url as string));
   register('vault:create',1,input => storage.vault.create(input as Parameters<typeof storage.vault.create>[0]));
