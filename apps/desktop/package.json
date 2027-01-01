@@ -8,6 +8,7 @@
     "build": "vite build && node ../../scripts/build-electron.mjs"
   },
   "dependencies": {
+    "@atlas-unified/vault": "0.1.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "@atlas-unified/contracts": "0.1.0",

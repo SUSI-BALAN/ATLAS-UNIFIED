@@ -4,5 +4,11 @@ const bridge: DesktopBridge = Object.freeze({
   getInfo: () => ipcRenderer.invoke('app:info'),
   getTheme: () => ipcRenderer.invoke('theme:get'),
   setTheme: (theme: 'dark' | 'light') => ipcRenderer.invoke('theme:set', theme)
+  ,vault: Object.freeze({
+    list: () => ipcRenderer.invoke('vault:list'),
+    create: (input: Parameters<DesktopBridge['vault']['create']>[0]) => ipcRenderer.invoke('vault:create', input),
+    update: (id: string, input: Parameters<DesktopBridge['vault']['update']>[1]) => ipcRenderer.invoke('vault:update', id, input),
+    remove: (id: string) => ipcRenderer.invoke('vault:remove', id)
+  })
 });
 contextBridge.exposeInMainWorld('atlas', bridge);

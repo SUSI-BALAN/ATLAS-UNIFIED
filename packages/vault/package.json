@@ -1,0 +1,11 @@
+{
+  "name": "@atlas-unified/vault",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@atlas-unified/contracts": "0.1.0",
+    "@atlas-unified/validation": "0.1.0"
+  }
+}
