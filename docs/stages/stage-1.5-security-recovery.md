@@ -36,6 +36,10 @@ On 2027-01-01, the owner checked out `codex/stage-1-security-recovery` in `D:\ne
 
 The smoke output also includes a ZodError from `theme:set` when the test intentionally sends an invalid theme and verifies rejection. The overall smoke result is PASS. This is owner-supplied console evidence; no Windows process was controlled from the isolated Linux checkout. The owner has not yet supplied manual restart/theme persistence or Android native device acceptance. Full `--omit=dev` audit on the updated branch was independently reproduced in the isolated checkout with three moderate entries, but was not included in this owner output.
 
+## Owner manual interface screenshots
+
+The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard, Research, Vault and Settings pages in the light theme. Navigation renders the expected Stage 1 availability messages, and the Settings page shows Light selected. These images support manual page rendering and theme selection. They do not show the application closing and reopening, so persistence across restart remains unverified. Screenshot evidence is held in the conversation and is not copied into the repository.
+
 ## Windows verification after applying this branch
 
 Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data. A clean install removes the existing Electron binary because lifecycle scripts are disabled; the bounded installer restores the pinned runtime from the verified D: cache or official archive.
