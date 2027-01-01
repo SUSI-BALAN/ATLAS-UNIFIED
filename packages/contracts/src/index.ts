@@ -25,4 +25,5 @@ export interface VaultRepository {
   create(input: VaultInput): Promise<VaultRecord>;
   update(id: string, input: VaultInput): Promise<VaultRecord>;
   remove(id: string): Promise<void>;
+  importRepository(url: string): Promise<VaultRecord>;
 }

@@ -9,6 +9,7 @@ export function Vault({ repository }: { repository?: VaultRepository }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [url, setUrl] = useState('');
   useEffect(() => {
     let active = true;
     repository?.list().then(rows => { if (active) setRecords(rows); }).catch(() => { if (active) setError('Could not load the vault.'); });
@@ -38,6 +39,19 @@ export function Vault({ repository }: { repository?: VaultRepository }) {
   if (!repository) return <p role="alert">Vault requires the desktop application.</p>;
   return <article><h2>Local records</h2><p>Stored on this device only.</p>
     {error && <p role="alert">{error}</p>}
+    <form onSubmit={event => {
+      event.preventDefault();
+      if (busy) return;
+      setBusy(true); setError('');
+      repository.importRepository(url).then(() => repository.list()).then(rows => {
+        setRecords(rows); setUrl('');
+      }).catch(() => setError('Could not register the repository. Check the URL or whether it is already registered.'))
+        .finally(() => setBusy(false));
+    }}>
+      <p><label>Repository URL <input type="url" required maxLength={2048} value={url} onChange={e => setUrl(e.target.value)}/></label></p>
+      <button disabled={busy} type="submit">Register repository link</button>
+      <p>Only the link is saved. Source files are not downloaded.</p>
+    </form>
     <form onSubmit={event => { event.preventDefault(); void save(); }}>
       <p><label>Title <input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)}/></label></p>
       <p><label>Description <textarea maxLength={2000} value={description} onChange={e => setDescription(e.target.value)}/></label></p>
