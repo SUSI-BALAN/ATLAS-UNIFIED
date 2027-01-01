@@ -23,3 +23,7 @@ The isolated checkout passed typecheck, lint, 31 Vitest tests, desktop build, pr
 Run native Windows and Android CI, then register a disposable link on each platform. Restart and verify it remains. Check duplicate rejection and delete the test record. Confirm existing Vault records survive migration.
 
 Source retrieval and browsing require a separate design for download limits, redirects, path traversal, symlinks, permissions and offline storage. Stage 3 remains partial until the agreed source browsing scope and native acceptance are complete.
+
+## Hosted verification
+
+[CI run 53144869510](https://github.com/SUSI-BALAN/ATLAS-UNIFIED/actions/runs/53144869510) passed Windows foundation, Windows native restart and Android native compilation on commit 833b797e1339fa532bb4018411cd1108458d59d9. These jobs do not exercise repository registration on a physical device or verify source browsing.
