@@ -59,7 +59,7 @@ Expected: Expo generates `apps/mobile/android`, Gradle builds the debug app, ins
 
 ## Hands-on checks
 
-In the installed Android app, check Dashboard, Research, Vault and Settings. Switch Dark and Light, use Android Back, rotate if applicable, and inspect status bar text and touch targets. Turn on the emulator's accessibility features and confirm labels, focus order and text scaling are usable. Record device API level, app behavior and any crash or console error. The mobile shell's theme is currently session-only, so persistence across app termination is not an acceptance claim.
+In the installed Android app, check Dashboard and Settings. The Dashboard must explain that Research, downloads, Vault storage and sync are unavailable at this stage; these are not separate Android pages yet. Switch Dark and Light, use Android Back from both screens and record what happens, rotate if applicable, and inspect status bar text and touch targets. Turn on the emulator's accessibility features and confirm labels, focus order and text scaling are usable. Record device API level, app behavior and any crash or console error. The mobile shell's theme is currently session-only, so persistence across app termination is not an acceptance claim.
 
 A debug app depends on Metro. To check an offline launch, build and install a release variant with its JavaScript bundled. Close Metro before the offline test. With the generated Android directory reviewed and the emulator still running:
 
