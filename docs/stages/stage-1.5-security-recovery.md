@@ -38,7 +38,7 @@ The smoke output also includes a ZodError from `theme:set` when the test intenti
 
 ## Owner manual interface screenshots
 
-The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard, Research, Vault and Settings pages in the light theme. Navigation renders the expected Stage 1 availability messages, and the Settings page shows Light selected. These images support manual page rendering and theme selection. They do not show the application closing and reopening, so persistence across restart remains unverified. Screenshot evidence is held in the conversation and is not copied into the repository.
+The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard, Research, Vault and Settings pages in the light theme. Navigation renders the expected Stage 1 availability messages, and the Settings page shows Light selected. These images support manual page rendering and theme selection. They do not show the application closing and reopening, so persistence across restart remains unverified. Screenshot evidence is held in the conversation and is not copied into the repository. The owner later supplied another light-theme Dashboard screenshot following the requested restart check. The image does not show the process closure, so restart persistence remains pending explicit confirmation.
 
 ## Windows verification after applying this branch
 
