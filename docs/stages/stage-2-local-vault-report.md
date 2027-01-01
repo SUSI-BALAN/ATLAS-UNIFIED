@@ -21,3 +21,7 @@ The isolated Node 24 checkout passed typecheck, lint, 29 Vitest tests, desktop b
 Run the Windows and Android CI jobs for this branch. On Windows, build and launch the desktop application, create and edit a disposable Vault record, close and reopen the app, then delete the record. Check theme and navigation. On Android, rebuild the development app after adding native modules, repeat the record workflow, force-close and reopen, and check an offline launch using a bundled release build. Record results and any failures. Do not use existing personal records for destructive tests.
 
 Keep Stage 2 partial until native acceptance passes. Review any new audit findings before advancing to repository import.
+
+## Hosted verification
+
+[CI run 53135865119](https://github.com/SUSI-BALAN/ATLAS-UNIFIED/actions/runs/53135865119) passed foundation, Windows native restart and Android native compilation on commit 6de0843e4b7d041ad535935a510853d9906c0b24. The first run exposed a Windows case-insensitive filename collision between Vault.tsx and vault.ts. The storage module was renamed to vault-storage.ts and the corrected run passed. Manual Vault workflows and offline acceptance remain open.
