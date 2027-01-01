@@ -32,7 +32,7 @@ The remaining three entries are `minimatch`, `@expo/fingerprint` and `expo`. `@e
 
 ## Windows verification after applying this branch
 
-Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data.
+Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data. A clean install removes the existing Electron binary because lifecycle scripts are disabled; the bounded installer restores the pinned runtime from the verified D: cache or official archive.
 
 ```powershell
 Set-Location -LiteralPath 'D:\newl\ATLAS UNIFIED'
@@ -42,6 +42,7 @@ $env:electron_config_cache = Join-Path $ProjectRoot '.local\electron-cache'
 $env:TEMP = Join-Path $ProjectRoot '.local\tmp'
 $env:TMP = $env:TEMP
 npm.cmd ci --ignore-scripts
+node scripts/install-electron-bounded.mjs
 npm.cmd run verify
 npm.cmd run build:mobile
 npm.cmd run security:scan
@@ -50,7 +51,7 @@ npm.cmd audit --omit=dev --audit-level=high
 npm.cmd run test:desktop:smoke
 ```
 
-The two high-threshold audit commands should exit successfully while still displaying the three moderate findings. Keep the full audit report for review. The native smoke requires the pinned Electron executable to be present because lifecycle scripts remain disabled. Manually check navigation and theme persistence across restart. Android native compilation and device acceptance remain separate gates.
+The two high-threshold audit commands should exit successfully while still displaying the three moderate findings. Keep the full audit report for review. Before running the bounded installer, inspect its source and ensure D: has at least 11 GiB free. The installation checks the official archive checksum and retains the Electron sandbox. Manually check navigation and theme persistence across restart. Android native compilation and device acceptance remain separate gates.
 
 ## Decision
 
