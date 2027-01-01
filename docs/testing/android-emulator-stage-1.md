@@ -1,6 +1,6 @@
 # Android Stage 1 emulator acceptance
 
-Status: pending owner run on Windows 11. The hosted Android native compilation job checks that Gradle produces a debug app. It cannot demonstrate navigation, accessibility, or offline launch on the owner's emulator.
+Status: pending owner run on Windows 11. The hosted Android native compilation job checks that Gradle produces a debug app. It cannot demonstrate navigation, accessibility, or offline launch on the owner's emulator. A separate real-device check also remains open under the Stage 1 acceptance criteria.
 
 Use PowerShell and keep the checkout and generated files on D:. These commands stop if an `apps/mobile/android` directory already exists, because it may contain work that must be inspected before Expo prebuild writes to it. The `.local` and `apps/mobile/android` directories are generated test material; do not stage them in Git. Run `git status --short --branch` before and after this procedure.
 

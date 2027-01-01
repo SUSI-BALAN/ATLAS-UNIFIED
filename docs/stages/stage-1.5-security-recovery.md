@@ -2,7 +2,7 @@
 
 Date: 2027-01-01. Base revision: `19e7e3574a58b6ca9580f921c82c9b85c3828269`.
 
-Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner passed the Windows native smoke, hosted Windows CI passed automated restart/theme persistence, and hosted Linux CI built the native Android debug app. Owner manual restart, Android emulator acceptance, and a compatible fix or release decision for the remaining vulnerabilities remain open. Stage 2 has not started.
+Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner passed the Windows native smoke, hosted Windows CI passed automated restart/theme persistence, and hosted Linux CI built the native Android debug app. Owner manual restart, Android emulator and real-device acceptance, and a compatible fix or release decision for the remaining vulnerabilities remain open. Stage 2 has not started.
 
 ## Changes
 
@@ -82,4 +82,4 @@ The two high-threshold audit commands should exit successfully while still displ
 
 ## Decision
 
-Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android emulator checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.
+Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android emulator and real-device checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.
