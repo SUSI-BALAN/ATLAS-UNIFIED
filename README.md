@@ -1,6 +1,6 @@
 # ATLAS UNIFIED
 
-Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks, the owner-reported Windows native smoke and hosted Windows restart/theme persistence check pass on this branch. Owner manual restart and Android native acceptance remain pending. Earlier stage reports remain as historical evidence.
+Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks, the owner-reported Windows native smoke, hosted Windows restart/theme persistence and native Android debug compilation pass on this branch. Owner manual restart and Android emulator acceptance remain pending. Earlier stage reports remain as historical evidence.
 
 ## Workspace
 
@@ -30,5 +30,7 @@ Lifecycle scripts are disabled in `.npmrc`. The Electron runtime download is int
 `node --test tests/portable.test.mjs` runs dependency-free security and preservation checks while the local audit pack is present. CI runs the Vitest suite because the preserved audit pack is deliberately excluded from future Git staging.
 
 See [Stage 1 report](docs/stages/stage-1-completion.md), [architecture](docs/architecture/foundation.md), [security](docs/security/foundation.md) and [acceptance procedure](docs/testing/acceptance.md).
+
+For the next hands-on Android gate, follow the [Windows emulator checklist](docs/testing/android-emulator-stage-1.md). Android native compilation passes in CI, but no device behavior or offline launch has been accepted yet.
 
 The historical Stage 1 work began without a Git repository; this project is now tracked on GitHub. Do not stage the Stage 0 ZIP/pack, local storage or environment files. Source reuse from Atlas/Nexus and public distribution remain gated.

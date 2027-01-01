@@ -2,7 +2,7 @@
 
 Date: 2027-01-01. Base revision: `19e7e3574a58b6ca9580f921c82c9b85c3828269`.
 
-Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner passed the Windows native smoke, and hosted Windows CI passed automated restart/theme persistence. Owner manual restart, Android native acceptance, and a compatible fix or release decision for the remaining vulnerabilities remain open. Stage 2 has not started.
+Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner passed the Windows native smoke, hosted Windows CI passed automated restart/theme persistence, and hosted Linux CI built the native Android debug app. Owner manual restart, Android emulator acceptance, and a compatible fix or release decision for the remaining vulnerabilities remain open. Stage 2 has not started.
 
 ## Changes
 
@@ -52,6 +52,10 @@ The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard,
 
 The first CI attempt found that the bounded installer did not create `.local/tmp` on a fresh checkout. The installer now creates and verifies its bounded local cache and temporary directories before download. The later clean Windows run passed the installer and restart check. No production profile was changed.
 
+## Android native compilation
+
+The GitHub Actions [Android build run](https://github.com/SUSI-BALAN/ATLAS-UNIFIED/actions/runs/53096936448) on commit `76d7dd07dd8e75aa346c6add7cf68567b6f74121` passed all three jobs. Expo prebuild generated the Android project without adding dependencies, and Gradle `assembleDebug` completed in 6 minutes 57 seconds on a Linux runner with Java 17. This verifies native compilation. The CI log noted deprecated Gradle features that will need review before a Gradle 10 upgrade. No emulator launch or offline acceptance was performed in CI. Use the [Windows emulator checklist](../testing/android-emulator-stage-1.md) for hands-on acceptance.
+
 ## Windows verification after applying this branch
 
 Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data. A clean install removes the existing Electron binary because lifecycle scripts are disabled; the bounded installer restores the pinned runtime from the verified D: cache or official archive.
@@ -78,4 +82,4 @@ The two high-threshold audit commands should exit successfully while still displ
 
 ## Decision
 
-Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android native checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.
+Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android emulator checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.

@@ -4,6 +4,7 @@ node_modules/
 .expo/
 dist/
 dist-electron/
+apps/mobile/android/
 coverage/
 *.tsbuildinfo
 .env*
