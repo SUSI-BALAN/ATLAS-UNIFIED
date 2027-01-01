@@ -85,3 +85,9 @@ The two high-threshold audit commands should exit successfully while still displ
 ## Decision
 
 Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android emulator and real-device checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.
+
+## Owner Android build evidence, 2027-01-01
+
+The owner supplied a Windows PowerShell log with Temurin 17, a clean npm install, Android API 37 boot completed, and native Gradle BUILD SUCCESSFUL in 10m 55s. Expo selected Pixel_6 for the build. Installation output also reported an unauthorized physical phone and Metro reported an incompatible Expo Go version. The log therefore does not establish installation of the generated APK on the emulator. Owner screenshots show the Dashboard in light and dark colors. Native app identity, Settings navigation, Android Back, accessibility and offline launch still need confirmation. The physical phone remains unauthorized. Three moderate audit entries remain tracked. Build warnings include deprecated Gradle APIs and a missing optional expo-system-ui integration for automatic system appearance.
+
+Use the explicit emulator APK installation procedure in the Android checklist or install the generated debug APK with adb targeting emulator-5554. Capture the result and complete the remaining checks before advancing.
