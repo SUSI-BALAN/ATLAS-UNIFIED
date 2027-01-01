@@ -10,11 +10,14 @@ Use PowerShell and keep the checkout and generated files on D:. These commands s
 Set-Location -LiteralPath 'D:\newl\ATLAS UNIFIED'
 git status --short --branch
 $ProjectRoot = (Get-Location).Path
-$AdbCommand = Get-Command adb.exe -ErrorAction SilentlyContinue
-$SdkCandidates = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, 'D:\Android\Sdk')
-if ($AdbCommand) { $SdkCandidates += (Split-Path (Split-Path $AdbCommand.Source -Parent) -Parent) }
-$SdkPath = $SdkCandidates | Where-Object { $_ -and (Test-Path -LiteralPath (Join-Path $_ 'platform-tools\adb.exe')) } | Select-Object -First 1
-if (-not $SdkPath) { throw 'Android SDK not found. Locate its folder in Android Studio Settings > Android SDK, then set ANDROID_HOME to that folder and retry.' }
+$EmulatorCommand = Get-Command emulator.exe -ErrorAction SilentlyContinue
+$SdkCandidates = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, 'D:\Android\Sdk', (Join-Path $env:LOCALAPPDATA 'Android\Sdk'))
+if ($EmulatorCommand) { $SdkCandidates += (Split-Path (Split-Path $EmulatorCommand.Source -Parent) -Parent) }
+$SdkPath = $SdkCandidates | Where-Object {
+    $_ -and (Test-Path -LiteralPath (Join-Path $_ 'platform-tools\adb.exe')) -and
+    (Test-Path -LiteralPath (Join-Path $_ 'emulator\emulator.exe'))
+} | Select-Object -First 1
+if (-not $SdkPath) { throw 'Full Android SDK not found. A standalone platform-tools folder is insufficient. Find the Android SDK Location in Android Studio Settings > Languages & Frameworks > Android SDK and report that path.' }
 $env:ANDROID_HOME = $SdkPath
 $env:ANDROID_SDK_ROOT = $SdkPath
 $Adb = Join-Path $SdkPath 'platform-tools\adb.exe'
@@ -27,7 +30,7 @@ if (-not $AvdName) { throw 'No Android virtual device found. Create one in Andro
 & $Adb devices
 ```
 
-Expected: the SDK path and at least one AVD name print. A connected phone may appear as `unauthorized`; this does not represent a running emulator. Start the emulator if needed:
+Expected: the path names a full SDK containing both `platform-tools\\adb.exe` and `emulator\\emulator.exe`, and at least one AVD name prints. A standalone `platform-tools` ZIP is insufficient. A connected phone may appear as `unauthorized`; this does not represent a running emulator. Stop after any error. Start the emulator only after the checks above pass:
 
 ```powershell
 Start-Process -FilePath $Emulator -ArgumentList @('-avd', $AvdName)
