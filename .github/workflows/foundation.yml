@@ -21,3 +21,35 @@ jobs:
       - run: npm run build:mobile
       - run: npm audit --audit-level=high
       # No native Android build or Windows GUI PASS is implied by these jobs.
+  native-restart:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node scripts/install-electron-bounded.mjs
+      - run: npm run test:desktop:restart
+      # Automated native evidence still needs owner GUI and Android device acceptance.
+  android-native-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci --ignore-scripts
+      - run: npm exec --workspace @atlas-unified/mobile -- expo prebuild --platform android --no-install
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: apps/mobile/android
+      # Native compilation does not establish emulator or physical device acceptance.
