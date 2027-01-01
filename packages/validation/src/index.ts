@@ -16,3 +16,17 @@ export const repositorySchema = z.object({
     ctx.addIssue({code:'custom',message:'Repository provenance mismatch'});
   }
 });
+
+export function repositoryFromUrl(input: string) {
+  const url = input.trim();
+  if (!approvedRepositoryUrl(url)) throw new Error('Unsupported repository URL');
+  const parsed = new URL(url);
+  const parts = parsed.pathname.slice(1).split('/');
+  const name = parts.pop()!.replace(/\.git$/, '');
+  const namespace = parts.join('/');
+  const provider = parsed.hostname === 'github.com' ? 'github' : parsed.hostname === 'gitlab.com' ? 'gitlab' : 'codeberg';
+  if (provider !== 'gitlab' && parts.length !== 1) throw new Error('Expected an owner and repository');
+  const canonicalUrl = `https://${parsed.hostname}/${namespace}/${name}`;
+  return repositorySchema.parse({schemaVersion: 1, provider, host: parsed.hostname, externalId: null,
+    namespace, name, canonicalUrl, cloneUrl: null});
+}

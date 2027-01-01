@@ -11,6 +11,7 @@ export function Vault({ color }: { color: { text: string; surface: string; accen
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [url, setUrl] = useState('');
   useEffect(() => {
     let active = true;
     mobileVault().then(async repo => {
@@ -46,6 +47,16 @@ export function Vault({ color }: { color: { text: string; surface: string; accen
   return <View style={{gap: 12}}>
     <Text style={{color: color.text}}>Local records on this device only</Text>
     {!!error && <Text accessibilityRole="alert" style={{color: color.text}}>{error}</Text>}
+    <Text style={{color: color.text}}>Register a repository link. Source files are not downloaded.</Text>
+    <TextInput accessibilityLabel="Repository URL" placeholder="https://github.com/owner/repo" autoCapitalize="none" autoCorrect={false} keyboardType="url" maxLength={2048} value={url} onChangeText={setUrl} style={{color: color.text, borderWidth: 1, borderColor: color.accent, padding: 10}}/>
+    <Button title="Register repository link" disabled={!repository || busy} onPress={() => {
+      if (!repository || busy) return;
+      setBusy(true); setError('');
+      repository.importRepository(url).then(() => repository.list()).then(rows => {
+        setRecords(rows); setUrl('');
+      }).catch(() => setError('Could not register the repository. Check the URL or whether it is already registered.'))
+        .finally(() => setBusy(false));
+    }}/>
     <TextInput accessibilityLabel="Title" placeholder="Title" placeholderTextColor={color.accent} maxLength={120} value={title} onChangeText={setTitle} style={{color: color.text, borderWidth: 1, borderColor: color.accent, padding: 10}}/>
     <TextInput accessibilityLabel="Description" placeholder="Description" placeholderTextColor={color.accent} maxLength={2000} value={description} onChangeText={setDescription} multiline style={{color: color.text, borderWidth: 1, borderColor: color.accent, padding: 10}}/>
     <Button title={editing ? 'Save changes' : 'Create record'} disabled={!repository || busy} onPress={() => void save()}/>

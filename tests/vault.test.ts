@@ -52,4 +52,26 @@ describe('local vault', () => {
       expect(db.prepare('SELECT version FROM vault_schema').get()?.version).toBe(99);
     } finally { db.close(); }
   });
+  it('registers canonical links once and removes their registration with the record', async () => {
+    const db = new DatabaseSync(':memory:');
+    try {
+      const vault = await openVault(adapter(db), randomUUID);
+      const record = await vault.importRepository('https://github.com/example/project.git');
+      expect(record.description).toBe('https://github.com/example/project');
+      await expect(vault.importRepository('https://github.com/example/project')).rejects.toThrow('already registered');
+      await expect(vault.importRepository('https://github.com.evil.test/example/project')).rejects.toThrow();
+      await expect(vault.importRepository('https://127.0.0.1/example/project')).rejects.toThrow();
+      await vault.remove(record.id);
+      await expect(vault.importRepository('https://github.com/example/project')).resolves.toBeDefined();
+    } finally { db.close(); }
+  });
+  it('migrates a version one vault without losing records', async () => {
+    const db = new DatabaseSync(':memory:');
+    try {
+      db.exec("CREATE TABLE vault_schema (version INTEGER NOT NULL); INSERT INTO vault_schema VALUES (1); CREATE TABLE vault_records (id TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL); INSERT INTO vault_records VALUES ('old', 'Existing', '', '2027', '2027')");
+      const vault = await openVault(adapter(db), randomUUID);
+      expect((await vault.list())[0].title).toBe('Existing');
+      expect(db.prepare('SELECT version FROM vault_schema').get()?.version).toBe(2);
+    } finally { db.close(); }
+  });
 });
