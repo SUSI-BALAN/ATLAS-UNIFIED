@@ -21,3 +21,7 @@ The audit reports three moderate minimatch/Expo entries. The suggested forced fi
 On Windows, start the desktop app, register a public GitHub repository, open Preview GitHub file and load README.md. Confirm text appears. Try ../README.md and a nonexistent file and confirm an error. Confirm the Vault record remains after restart and can be deleted. Network access and GitHub rate limits can affect the live check.
 
 On Android, confirm the existing Vault and settings still work and the preview limitation is displayed. Run the native build workflow. Stage 3 remains partial until native acceptance and the remaining agreed source browsing scope are reviewed.
+
+## CI evidence
+
+GitHub Actions run 53148330739 on commit 599a038b0d75d331246f3347da4da66493c0ceb9 passed foundation, native Windows restart and Android native compilation. These jobs do not establish interactive preview acceptance. Stage 3 remains PARTIAL.
