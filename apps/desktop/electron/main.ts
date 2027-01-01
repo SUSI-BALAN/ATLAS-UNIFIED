@@ -6,6 +6,7 @@ import path from 'node:path';
 import { themeSchema } from '@atlas-unified/validation';
 import { trustedSender } from '@atlas-unified/security';
 import type { Theme } from '@atlas-unified/contracts';
+import { openDesktopVault } from './vault';
 
 app.setName('ATLAS UNIFIED Development');
 app.enableSandbox();
@@ -27,6 +28,8 @@ async function awaitStart() {
   if (!app.requestSingleInstanceLock()) { app.quit(); return; }
   await app.whenReady();
   if ((await lstat(profile)).isSymbolicLink()) throw new Error('Development profile must not be a link');
+  const storage = await openDesktopVault(profile);
+  app.once('will-quit', () => storage.close());
   const settings = path.join(profile, 'theme.json');
   try {
     if ((await lstat(settings)).isSymbolicLink()) throw new Error('Settings link rejected');
@@ -60,6 +63,10 @@ async function awaitStart() {
   };
   register('app:info',0,() => ({name:'ATLAS UNIFIED',version:'0.1.0',profile:'development',api:'disabled'}));
   register('theme:get',0,() => theme);
+  register('vault:list',0,() => storage.vault.list());
+  register('vault:create',1,input => storage.vault.create(input as Parameters<typeof storage.vault.create>[0]));
+  register('vault:update',2,(id,input) => storage.vault.update(id as string,input as Parameters<typeof storage.vault.update>[1]));
+  register('vault:remove',1,id => storage.vault.remove(id as string));
   register('theme:set',1,async value => {
     const next = themeSchema.parse(value);
     // Memory changes only after the isolated preference file has been written.

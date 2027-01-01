@@ -16,4 +16,13 @@ export interface DesktopBridge {
   getInfo(): Promise<AppInfo>;
   getTheme(): Promise<Theme>;
   setTheme(theme: Theme): Promise<Theme>;
+  vault: VaultRepository;
+}
+export interface VaultRecord { id: string; title: string; description: string; createdAt: string; updatedAt: string }
+export interface VaultInput { title: string; description: string }
+export interface VaultRepository {
+  list(): Promise<VaultRecord[]>;
+  create(input: VaultInput): Promise<VaultRecord>;
+  update(id: string, input: VaultInput): Promise<VaultRecord>;
+  remove(id: string): Promise<void>;
 }

@@ -53,7 +53,7 @@ app.on('browser-window-created', (_event, window) => {
           title: document.title, heading: document.querySelector('h1')?.textContent,
           info: await window.atlas.getInfo(), changed, after, rejected, headings, themes, networkDenied };
       })()`);
-      assert.deepEqual(result.keys, ['getInfo', 'getTheme', 'setTheme']);
+      assert.deepEqual(result.keys, ['getInfo', 'getTheme', 'setTheme', 'vault']);
       assert.equal(result.node, 'undefined');
       assert.equal(result.title, 'ATLAS UNIFIED');
       assert.equal(result.heading, 'Settings');
