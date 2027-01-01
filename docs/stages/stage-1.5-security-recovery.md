@@ -1,0 +1,57 @@
+# Stage 1.5 dependency security recovery
+
+Date: 2027-01-01. Base revision: `19e7e3574a58b6ca9580f921c82c9b85c3828269`.
+
+Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The Windows application and Android native build have not been retested with these revisions, so Stage 1 acceptance remains open and Stage 2 has not started.
+
+## Changes
+
+- Updated Expo within SDK 58 from 58.0.17 to 58.1.5 and React Native within 0.88 from 0.88.0 to 0.88.2. `expo install --check` reports dependencies up to date.
+- Updated Vite from 8.3.5 to 8.4.6, ESLint from 10.13.0 to 10.17.0 and typescript-eslint from 8.72.0 to 8.79.0. Direct dependencies remain pinned.
+- Regenerated the lockfile with npm 11 using package lock only installation and the non-forced `npm audit fix --package-lock-only`. Transitive updates include cross-spawn 7.1.2, ws 7.5.16 and node-forge 1.7.0. No dependency override or audit suppression was introduced.
+- Application source, profiles, databases and the original stage reports were not edited.
+
+## Audit evidence
+
+| Audit | Before | After |
+|---|---:|---:|
+| Full | 23 total, 16 moderate, 5 high, 2 critical | 3 total, 3 moderate, 0 high, 0 critical |
+| Production (`--omit=dev`) | 14 total, 8 moderate, 5 high, 1 critical | 3 total, 3 moderate, 0 high, 0 critical |
+
+The before counts come from the owner's Windows PowerShell audit output. The after counts were reproduced in an isolated Linux checkout using the revised lockfile. These counts represent affected package entries, not distinct advisories. Fresh advisory data can change.
+
+The remaining three entries are `minimatch`, `@expo/fingerprint` and `expo`. `@expo/fingerprint@0.22.0` requires `minimatch@^10.2.6`. At this check, the latest 10.x release was 10.2.6 and the advisory covered it. npm proposed a forced downgrade to Expo 52.0.49; that is incompatible with the SDK 58 foundation. These findings remain open for a compatible upstream fix or a separately reviewed supported change. Avoid processing attacker-controlled glob patterns in build inputs while the dependency is affected.
+
+## Verification on the isolated checkout
+
+- Node 24.24.0, npm 11.21.3; clean `npm ci --ignore-scripts --no-audit` passed.
+- `npm run verify` passed: typecheck, lint, 26 Vitest cases, desktop build and built-preload integration.
+- `npm run build:mobile` passed with Android JavaScript export.
+- `npm run security:scan`, `git diff --check` and `expo install --check` passed.
+- Native Windows Electron and physical Android device testing were not available in this Linux checkout. The owner's earlier Windows screenshot and smoke PASS refer to the previous dependency set.
+
+## Windows verification after applying this branch
+
+Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data.
+
+```powershell
+Set-Location -LiteralPath 'D:\newl\ATLAS UNIFIED'
+$ProjectRoot = (Get-Location).Path
+$env:npm_config_cache = Join-Path $ProjectRoot '.npm-cache'
+$env:electron_config_cache = Join-Path $ProjectRoot '.local\electron-cache'
+$env:TEMP = Join-Path $ProjectRoot '.local\tmp'
+$env:TMP = $env:TEMP
+npm.cmd ci --ignore-scripts
+npm.cmd run verify
+npm.cmd run build:mobile
+npm.cmd run security:scan
+npm.cmd audit --audit-level=high
+npm.cmd audit --omit=dev --audit-level=high
+npm.cmd run test:desktop:smoke
+```
+
+The two high-threshold audit commands should exit successfully while still displaying the three moderate findings. Keep the full audit report for review. The native smoke requires the pinned Electron executable to be present because lifecycle scripts remain disabled. Manually check navigation and theme persistence across restart. Android native compilation and device acceptance remain separate gates.
+
+## Decision
+
+Keep Stage 1.5 PARTIAL until Windows tests on the updated lockfile succeed and the remaining moderate findings receive a documented disposition or compatible fix. Do not begin Stage 2 or publish a release based only on portable builds.
