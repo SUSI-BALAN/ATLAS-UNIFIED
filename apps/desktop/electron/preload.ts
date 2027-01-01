@@ -5,6 +5,7 @@ const bridge: DesktopBridge = Object.freeze({
   getTheme: () => ipcRenderer.invoke('theme:get'),
   setTheme: (theme: 'dark' | 'light') => ipcRenderer.invoke('theme:set', theme)
   ,vault: Object.freeze({
+    previewFile: (id: string, file: string) => ipcRenderer.invoke('vault:preview-file', id, file),
     importRepository: (url: string) => ipcRenderer.invoke('vault:import-repository', url),
     list: () => ipcRenderer.invoke('vault:list'),
     create: (input: Parameters<DesktopBridge['vault']['create']>[0]) => ipcRenderer.invoke('vault:create', input),

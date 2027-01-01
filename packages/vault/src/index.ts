@@ -9,7 +9,9 @@ export interface VaultDatabase {
 }
 
 // All SQL is application owned. User values are passed as bound parameters.
-export async function openVault(db: VaultDatabase, newId: () => string, now = () => new Date().toISOString()): Promise<VaultRepository> {
+export { previewGitHubFile } from './preview';
+export async function openVault(db: VaultDatabase, newId: () => string, now = () => new Date().toISOString(),
+  preview?: (url: string, path: string) => Promise<string>): Promise<VaultRepository> {
   await db.transaction(async () => {
     await db.execute('CREATE TABLE IF NOT EXISTS vault_schema (version INTEGER NOT NULL)');
     const rows = await db.all('SELECT version FROM vault_schema');
@@ -30,6 +32,13 @@ export async function openVault(db: VaultDatabase, newId: () => string, now = ()
     return rows[0] as unknown as VaultRecord;
   };
   return {
+    async previewFile(id, path) {
+      vaultIdSchema.parse(id);
+      const rows = await db.all('SELECT canonicalUrl FROM vault_repositories WHERE recordId = ?', [id]);
+      if (!rows.length || typeof rows[0].canonicalUrl !== 'string') throw new Error('Registered repository required');
+      if (!preview) throw new Error('Bounded file preview is unavailable on this device');
+      return preview(rows[0].canonicalUrl, path);
+    },
     async importRepository(url) {
       const identity = repositoryFromUrl(url);
       let record: VaultRecord | undefined;

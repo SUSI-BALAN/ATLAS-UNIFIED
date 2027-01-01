@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { lstatSync } from 'node:fs';
-import { openVault, type VaultDatabase } from '@atlas-unified/vault';
+import { openVault, previewGitHubFile, type VaultDatabase } from '@atlas-unified/vault';
 import path from 'node:path';
 
 export async function openDesktopVault(profile: string) {
@@ -23,7 +23,7 @@ export async function openDesktopVault(profile: string) {
     }
   };
   try {
-    const vault = await openVault(db, randomUUID);
+    const vault = await openVault(db, randomUUID, undefined, previewGitHubFile);
     return { vault, close: () => database.close() };
   } catch (error) { database.close(); throw error; }
 }

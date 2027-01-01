@@ -47,7 +47,7 @@ export function Vault({ color }: { color: { text: string; surface: string; accen
   return <View style={{gap: 12}}>
     <Text style={{color: color.text}}>Local records on this device only</Text>
     {!!error && <Text accessibilityRole="alert" style={{color: color.text}}>{error}</Text>}
-    <Text style={{color: color.text}}>Register a repository link. Source files are not downloaded.</Text>
+    <Text style={{color: color.text}}>Register a repository link. File preview is currently available on desktop only.</Text>
     <TextInput accessibilityLabel="Repository URL" placeholder="https://github.com/owner/repo" autoCapitalize="none" autoCorrect={false} keyboardType="url" maxLength={2048} value={url} onChangeText={setUrl} style={{color: color.text, borderWidth: 1, borderColor: color.accent, padding: 10}}/>
     <Button title="Register repository link" disabled={!repository || busy} onPress={() => {
       if (!repository || busy) return;
