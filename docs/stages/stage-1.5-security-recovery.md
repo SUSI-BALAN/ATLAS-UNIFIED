@@ -2,7 +2,7 @@
 
 Date: 2027-01-01. Base revision: `19e7e3574a58b6ca9580f921c82c9b85c3828269`.
 
-Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner has now passed the Windows native smoke on the updated branch. Manual restart and theme persistence, the remaining vulnerability disposition, and Android native acceptance remain open. Stage 2 has not started.
+Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner passed the Windows native smoke, and hosted Windows CI passed automated restart/theme persistence. Owner manual restart, Android native acceptance, and a compatible fix or release decision for the remaining vulnerabilities remain open. Stage 2 has not started.
 
 ## Changes
 
@@ -46,9 +46,11 @@ The smoke output also includes a ZodError from `theme:set` when the test intenti
 
 The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard, Research, Vault and Settings pages in the light theme. Navigation renders the expected Stage 1 availability messages, and the Settings page shows Light selected. These images support manual page rendering and theme selection. They do not show the application closing and reopening, so persistence across restart remains unverified. Screenshot evidence is held in the conversation and is not copied into the repository. The owner later supplied another light-theme Dashboard screenshot following the requested restart check. The image does not show the process closure, so restart persistence remains pending explicit confirmation.
 
-## Isolated native restart check
+## Automated Windows native restart check
 
-`npm run test:desktop:restart` copies the built desktop artifacts into a unique directory under `.local`, launches the installed Electron executable three times, and checks Dark to Light to Dark persistence using the visible UI and narrow preload bridge. Its disposable profile is removed after the check. The normal `.local/desktop-development` profile is never opened by this test. A separate native Windows result is required because this test cannot run on the isolated Linux development machine.
+`npm run test:desktop:restart` copies the built desktop artifacts into a unique directory under `.local`, launches the installed Electron executable three times, and checks Dark to Light to Dark persistence using the visible UI and narrow preload bridge. Its disposable profile is removed after the check. The normal `.local/desktop-development` profile is never opened by this test. The Windows GitHub Actions [foundation run](https://github.com/SUSI-BALAN/ATLAS-UNIFIED/actions/runs/53096558238) on commit `fe4622cb075354719f282af38af6e67d40a04db9` passed both `foundation` and `native-restart` jobs. This demonstrates persistence in the disposable CI profile, not the owner's separate development profile or hands-on interface acceptance.
+
+The first CI attempt found that the bounded installer did not create `.local/tmp` on a fresh checkout. The installer now creates and verifies its bounded local cache and temporary directories before download. The later clean Windows run passed the installer and restart check. No production profile was changed.
 
 ## Windows verification after applying this branch
 
@@ -76,4 +78,4 @@ The two high-threshold audit commands should exit successfully while still displ
 
 ## Decision
 
-Keep Stage 1.5 PARTIAL until manual Windows restart/theme persistence and the remaining moderate findings receive a documented disposition or compatible fix. Do not begin Stage 2 or publish a release based only on portable builds.
+Keep Stage 1.5 PARTIAL until the owner's manual Windows restart and Android native checks are recorded. The moderate findings have a development-only risk disposition above, but a public release still requires compatible remediation or a separately reviewed release decision. Do not begin Stage 2 until Stage 1 acceptance is complete.

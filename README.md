@@ -1,6 +1,6 @@
 # ATLAS UNIFIED
 
-Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks and the owner-reported Windows native smoke pass on this branch. Manual Windows restart/theme persistence and Android native acceptance remain pending. Earlier stage reports remain as historical evidence.
+Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks, the owner-reported Windows native smoke and hosted Windows restart/theme persistence check pass on this branch. Owner manual restart and Android native acceptance remain pending. Earlier stage reports remain as historical evidence.
 
 ## Workspace
 
@@ -23,7 +23,7 @@ npm.cmd run security:scan
 
 Lifecycle scripts are disabled in `.npmrc`. The Electron runtime download is intentionally not automatic. Review the pinned `node_modules/electron/install.js` before executing it with a workspace-local `electron_config_cache`; do not disable certificate verification. Then `npm.cmd run desktop` builds and launches the desktop. `npm.cmd run mobile` starts Expo on localhost for development. Neither command publishes anything.
 
-`npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. The owner reported a Windows smoke PASS on the Stage 1.5 dependency update. Manual restart/theme persistence remains to be verified.
+`npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. The owner reported a Windows smoke PASS on the Stage 1.5 dependency update. A separate Windows CI job passed automated restart/theme persistence in a disposable profile. Manual acceptance of the owner's profile remains to be verified.
 
 `npm.cmd run test:desktop:restart` checks theme persistence across separate Windows Electron processes using a disposable copy of the built app. It does not open the regular development profile. Build the desktop and install the pinned Electron runtime before running it.
 
