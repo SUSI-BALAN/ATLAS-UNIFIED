@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Button, Text, TextInput, View } from 'react-native';
 import type { VaultRecord, VaultRepository } from '@atlas-unified/contracts';
-import { mobileVault } from './vault';
+import { mobileVault } from './vault-storage';
 
 export function Vault({ color }: { color: { text: string; surface: string; accent: string } }) {
   const [repository, setRepository] = useState<VaultRepository>();
