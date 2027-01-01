@@ -1,6 +1,6 @@
 # ATLAS UNIFIED
 
-Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks pass; Windows and Android native acceptance of this dependency update remains pending. Earlier stage reports remain as historical evidence.
+Independent Stage 1 foundation for Windows Electron and Android Expo. **Current acceptance: PARTIAL.** The [Stage 1.5 security recovery report](docs/stages/stage-1.5-security-recovery.md) records zero critical and high dependency entries in the proposed lockfile, with three moderate entries still open. Portable checks and the owner-reported Windows native smoke pass on this branch. Manual Windows restart/theme persistence and Android native acceptance remain pending. Earlier stage reports remain as historical evidence.
 
 ## Workspace
 
@@ -23,7 +23,7 @@ npm.cmd run security:scan
 
 Lifecycle scripts are disabled in `.npmrc`. The Electron runtime download is intentionally not automatic. Review the pinned `node_modules/electron/install.js` before executing it with a workspace-local `electron_config_cache`; do not disable certificate verification. Then `npm.cmd run desktop` builds and launches the desktop. `npm.cmd run mobile` starts Expo on localhost for development. Neither command publishes anything.
 
-`npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. The owner reported a Windows smoke PASS on the prior lockfile; the Stage 1.5 dependency update still needs Windows native verification.
+`npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. The owner reported a Windows smoke PASS on the Stage 1.5 dependency update. Manual restart/theme persistence remains to be verified.
 
 `node --test tests/portable.test.mjs` runs dependency-free security and preservation checks while the local audit pack is present. CI runs the Vitest suite because the preserved audit pack is deliberately excluded from future Git staging.
 
