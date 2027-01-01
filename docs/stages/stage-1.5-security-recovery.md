@@ -22,6 +22,12 @@ The before counts come from the owner's Windows PowerShell audit output. The aft
 
 The remaining three entries are `minimatch`, `@expo/fingerprint` and `expo`. `@expo/fingerprint@0.22.0` requires `minimatch@^10.2.6`. At this check, the latest 10.x release was 10.2.6 and the advisory covered it. npm proposed a forced downgrade to Expo 52.0.49; that is incompatible with the SDK 58 foundation. These findings remain open for a compatible upstream fix or a separately reviewed supported change. Avoid processing attacker-controlled glob patterns in build inputs while the dependency is affected.
 
+### Residual risk review on 2027-01-01
+
+The two published `minimatch` advisories concern amplified pattern preprocessing (`GHSA-g3hv-75wg-m249`) and incorrect literal escaping (`GHSA-c859-jr93-m5j4`). The installed `@expo/fingerprint@0.22.0` builds ignore matchers in `build/utils/Path.js` with `{ dot: true }`, which leaves `optimizationLevel` at its default of 1. The first advisory describes an affected code path requiring `optimizationLevel >= 2`. Fingerprint's `build/Options.js` explicitly documents this distinction. A source search of fingerprint's build directory found no call to `minimatch.escape`, the function named in the second advisory. These observations narrow the identified fingerprint call paths; they do not establish that all Expo tooling or future inputs are safe. The installed versions remain affected in npm audit.
+
+Disposition for local foundation development: keep the finding recorded, use trusted project configuration and bounded build input, and recheck for a supported Expo/fingerprint release before wider distribution. Do not force a major-version override or disable the audit. A public release remains blocked pending compatible remediation or an explicit, separately reviewed release risk decision.
+
 ## Verification on the isolated checkout
 
 - Node 24.24.0, npm 11.21.3; clean `npm ci --ignore-scripts --no-audit` passed.
@@ -39,6 +45,10 @@ The smoke output also includes a ZodError from `theme:set` when the test intenti
 ## Owner manual interface screenshots
 
 The owner supplied four screenshots on 2027-01-01 showing the Windows Dashboard, Research, Vault and Settings pages in the light theme. Navigation renders the expected Stage 1 availability messages, and the Settings page shows Light selected. These images support manual page rendering and theme selection. They do not show the application closing and reopening, so persistence across restart remains unverified. Screenshot evidence is held in the conversation and is not copied into the repository. The owner later supplied another light-theme Dashboard screenshot following the requested restart check. The image does not show the process closure, so restart persistence remains pending explicit confirmation.
+
+## Isolated native restart check
+
+`npm run test:desktop:restart` copies the built desktop artifacts into a unique directory under `.local`, launches the installed Electron executable three times, and checks Dark to Light to Dark persistence using the visible UI and narrow preload bridge. Its disposable profile is removed after the check. The normal `.local/desktop-development` profile is never opened by this test. A separate native Windows result is required because this test cannot run on the isolated Linux development machine.
 
 ## Windows verification after applying this branch
 
@@ -59,6 +69,7 @@ npm.cmd run security:scan
 npm.cmd audit --audit-level=high
 npm.cmd audit --omit=dev --audit-level=high
 npm.cmd run test:desktop:smoke
+npm.cmd run test:desktop:restart
 ```
 
 The two high-threshold audit commands should exit successfully while still displaying the three moderate findings. Keep the full audit report for review. Before running the bounded installer, inspect its source and ensure D: has at least 11 GiB free. The installation checks the official archive checksum and retains the Electron sandbox. Manually check navigation and theme persistence across restart. Android native compilation and device acceptance remain separate gates.

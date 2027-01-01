@@ -13,6 +13,7 @@
     "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:preload",
     "test:preload": "node --test tests/preload.integration.test.mjs",
     "test:desktop:smoke": "electron scripts/native-smoke.mjs",
+    "test:desktop:restart": "node scripts/native-theme-restart.mjs",
     "security:scan": "node scripts/security-scan.mjs"
   },
   "devDependencies": {

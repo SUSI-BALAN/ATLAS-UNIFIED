@@ -25,6 +25,8 @@ Lifecycle scripts are disabled in `.npmrc`. The Electron runtime download is int
 
 `npm.cmd run test:desktop:smoke` requires a built app and installed Electron runtime. It uses the separate development profile and temporarily exercises theme preferences, restoring the starting theme on success. The owner reported a Windows smoke PASS on the Stage 1.5 dependency update. Manual restart/theme persistence remains to be verified.
 
+`npm.cmd run test:desktop:restart` checks theme persistence across separate Windows Electron processes using a disposable copy of the built app. It does not open the regular development profile. Build the desktop and install the pinned Electron runtime before running it.
+
 `node --test tests/portable.test.mjs` runs dependency-free security and preservation checks while the local audit pack is present. CI runs the Vitest suite because the preserved audit pack is deliberately excluded from future Git staging.
 
 See [Stage 1 report](docs/stages/stage-1-completion.md), [architecture](docs/architecture/foundation.md), [security](docs/security/foundation.md) and [acceptance procedure](docs/testing/acceptance.md).
