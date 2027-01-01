@@ -2,7 +2,7 @@
 
 Date: 2027-01-01. Base revision: `19e7e3574a58b6ca9580f921c82c9b85c3828269`.
 
-Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The Windows application and Android native build have not been retested with these revisions, so Stage 1 acceptance remains open and Stage 2 has not started.
+Status: **PARTIAL**. The revised lockfile has zero critical and zero high affected entries in both full and production npm audits. Three moderate affected entries remain. The owner has now passed the Windows native smoke on the updated branch. Manual restart and theme persistence, the remaining vulnerability disposition, and Android native acceptance remain open. Stage 2 has not started.
 
 ## Changes
 
@@ -30,6 +30,12 @@ The remaining three entries are `minimatch`, `@expo/fingerprint` and `expo`. `@e
 - `npm run security:scan`, `git diff --check` and `expo install --check` passed.
 - Native Windows Electron and physical Android device testing were not available in this Linux checkout. The owner's earlier Windows screenshot and smoke PASS refer to the previous dependency set.
 
+## Owner Windows verification on the updated branch
+
+On 2027-01-01, the owner checked out `codex/stage-1-security-recovery` in `D:\newl\ATLAS UNIFIED` and supplied PowerShell output. The clean `npm.cmd ci --ignore-scripts` installed 593 packages. The bounded installer verified the official ZIP from its D: cache and installed Electron 45.0.0. `npm.cmd run verify` passed typecheck, lint, 26 Vitest tests, desktop build and preload integration. `npm.cmd run build:mobile` exported 593 JavaScript modules to a 1.5 MB Hermes bundle. `npm.cmd audit --audit-level=high` reported the same three moderate affected entries and no high or critical entries. `npm.cmd run test:desktop:smoke` printed PASS for native startup, renderer, sandbox preferences, isolated bridge, navigation, theme UI/IPC, CSP network denial and popup denial.
+
+The smoke output also includes a ZodError from `theme:set` when the test intentionally sends an invalid theme and verifies rejection. The overall smoke result is PASS. This is owner-supplied console evidence; no Windows process was controlled from the isolated Linux checkout. The owner has not yet supplied manual restart/theme persistence or Android native device acceptance. Full `--omit=dev` audit on the updated branch was independently reproduced in the isolated checkout with three moderate entries, but was not included in this owner output.
+
 ## Windows verification after applying this branch
 
 Use PowerShell in `D:\newl\ATLAS UNIFIED`. Inspect `git status --short --branch` first and preserve any local edits. After fetching and checking out the reviewed branch, the following commands replace generated `node_modules` and build output. They do not remove `.local` development data. A clean install removes the existing Electron binary because lifecycle scripts are disabled; the bounded installer restores the pinned runtime from the verified D: cache or official archive.
@@ -55,4 +61,4 @@ The two high-threshold audit commands should exit successfully while still displ
 
 ## Decision
 
-Keep Stage 1.5 PARTIAL until Windows tests on the updated lockfile succeed and the remaining moderate findings receive a documented disposition or compatible fix. Do not begin Stage 2 or publish a release based only on portable builds.
+Keep Stage 1.5 PARTIAL until manual Windows restart/theme persistence and the remaining moderate findings receive a documented disposition or compatible fix. Do not begin Stage 2 or publish a release based only on portable builds.
